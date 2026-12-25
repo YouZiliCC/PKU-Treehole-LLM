@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#9B0000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>大北树洞</title>
+  <meta name="description" content="大北树洞 · 燕园匿名社区" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ukp-treehole.icu/" />
+  <meta property="og:title" content="大北树洞" />
+  <meta property="og:description" content="大北树洞 · 燕园匿名社区" />
+  <meta property="og:image" content="https://ukp-treehole.icu/static/logo.png" />
+  <link rel="canonical" href="https://ukp-treehole.icu/" />
+  <link rel="icon" href="/static/favicon.png" />
+  <link rel="stylesheet" href="/static/app.css?v=19" />
+</head>
+<body>
+  <!-- Classic PKU Treehole Narrow Charcoal Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-main">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <button class="brand-btn" id="brandBtn" type="button" aria-label="大北树洞首页">
+            <img src="/static/logo.png" class="brand-logo" alt="大北树洞" />
+            <span class="brand-title">大北树洞</span>
+          </button>
+          <button class="top-icon-btn" id="refreshBtn" type="button" title="刷新列表 (R)" aria-label="刷新">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <form class="search-box" id="searchForm">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            inputmode="search"
+            placeholder="搜索或 #PID"
+            autocomplete="off"
+          />
+          <button type="button" id="searchClear" class="search-clear hidden" aria-label="清空搜索">×</button>
+        </form>
+
+        <nav class="topbar-actions" aria-label="功能导航">
+          <button class="top-nav-btn top-notif-btn hidden" id="notifBtn" type="button" title="通知中心" aria-label="通知中心">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-badge hidden" id="notifBadge">0</span>
+          </button>
+          <button class="top-nav-btn top-auth-btn" id="authBtn" type="button" title="登录 / 注册" aria-label="登录或账号">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <button class="top-nav-btn" id="themeBtn" type="button" title="切换夜间模式" aria-label="切换夜间模式">
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+            </svg>
+            <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Compact Sort Tabs + Compose Button -->
+    <div class="subbar">
+      <div class="subbar-inner">
+        <div class="sort-tabs" role="tablist">
+          <button class="sort-tab active" data-mode="latest" type="button">最新</button>
+          <button class="sort-tab" data-mode="hot" type="button">热榜</button>
+          <button class="sort-tab" data-mode="starred" type="button">关注</button>
+        </div>
+        <button class="subbar-compose-btn" id="topComposeBtn" type="button" title="发表新树洞" aria-label="发表新树洞">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>发表</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Yanyuan Sketch Backdrop Layer (Desktop Ambient Watermark) -->
+  <div class="yanyuan-watermark" aria-hidden="true">
+    <svg viewBox="0 0 260 220" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M168 28 L175 46 L161 46 Z" />
+      <rect x="163" y="46" width="10" height="10" />
+      <path d="M159 56 L177 56 M161 65 L175 65 M159 74 L177 74 M160 83 L176 83 M158 92 L178 92 M159 101 L177 101 M157 110 L179 110 M158 119 L178 119 M156 128 L180 128" />
+      <path d="M161 56 L157 148 M175 56 L179 148" />
+      <path d="M148 148 L188 148 L192 162 L144 162 Z" />
+      <path d="M16 168 Q95 154 244 166" />
+      <path d="M36 178 Q126 172 228 180" opacity="0.7" />
+      <path d="M60 190 Q140 186 212 192" opacity="0.5" />
+      <path d="M90 202 Q150 199 198 203" opacity="0.35" />
+    </svg>
+  </div>
+
+  <!-- Split-Pane Workspace (2-Column on Desktop >= 900px, Single Flow on Mobile < 900px) -->
+  <div class="workspace" id="workspace">
+    <!-- Left Column: Main Feed Stream -->
+    <main class="feed-pane" id="feedPane">
+      <!-- New posts arrival bar -->
+      <button type="button" class="new-banner hidden" id="newBanner">有新树洞动态，点击刷新 ↑</button>
+
+      <div class="feed-list" id="feedList">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <div class="feed-footer" id="feedFooter">
+        <button class="load-more-btn hidden" id="loadMoreBtn" type="button">加载更多树洞</button>
+        <p class="footer-note">
+          大北树洞 · 匿名社区
+          <span class="god-footer-link hidden" id="godFooterBar">
+            · <button type="button" class="link-quiet" id="godFooterExit">退出透视</button>
+          </span>
+        </p>
+      </div>
+    </main>
+
+    <!-- Right Column (Desktop Animated Split-Pane) / Full-Screen Detail Sheet (Mobile < 900px) -->
+    <aside class="detail-pane" id="detailPane" aria-label="树洞详情">
+      <!-- Active Thread View -->
+      <section class="thread-view hidden" id="threadView" role="region" aria-label="帖子详情">
+        <div class="thread-header">
+          <div class="thread-header-left">
+            <button class="back-btn mobile-only" id="threadCloseBtn" type="button" aria-label="返回列表">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+              <span>返回</span>
+            </button>
+            <span class="thread-title" id="threadPidTitle">#8840562</span>
+            <button class="thread-mini-btn desktop-only" id="threadRefreshBtn" type="button" title="刷新此洞" aria-label="刷新此洞">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="thread-header-actions">
+            <!-- Only shown when hidden god-mode easter egg is enabled -->
+            <button class="thread-act-btn hidden" id="summonBtn" type="button" title="捞一捞此洞">
+              捞
+            </button>
+            <button class="thread-act-btn" id="threadStarBtn" type="button" title="关注/收藏">
+              ☆ <span id="threadStarNum">0</span>
+            </button>
+            <button class="thread-act-btn thread-more-btn" id="threadMoreBtn" type="button" title="更多操作" aria-label="更多操作">
+              ⋯
+            </button>
+            <button class="thread-mini-btn desktop-only" id="desktopCloseBtn" type="button" title="关闭详情 (Esc)" aria-label="关闭详情">
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div class="thread-scroll" id="threadScroll">
+          <div id="threadBody"></div>
+          <div class="typing-indicator hidden" id="typingIndicator">
+            <span class="typing-dots"><i></i><i></i><i></i></span>
+            <span id="typingText">有洞友正在回复...</span>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Flat Reply Composer -->
+        <div class="reply-dock" id="replyDock">
+          <div class="quote-preview hidden" id="quotePreview">
+            <span class="quote-preview-text" id="quotePreviewText"></span>
+            <button type="button" id="quoteCancelBtn" aria-label="取消引用">×</button>
+          </div>
+          <form class="reply-form" id="replyForm">
+            <textarea
+              id="replyInput"
+              rows="1"
+              maxlength="1200"
+              placeholder="点击楼层可 Re，写下回复（支持 #洞号 或 7位数字引用）..."
+            ></textarea>
+            <button class="send-btn" id="replySendBtn" type="submit">回复</button>
+          </form>
+        </div>
+        <div class="guest-dock hidden" id="guestDock">
+          <span>登录以参与讨论</span>
+          <button type="button" class="flat-btn primary" id="guestLoginBtn">登录 / 注册</button>
+        </div>
+        <div class="archive-dock hidden" id="archiveDock">
+          <span>历史神洞只读存档 · 不支持新回复</span>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Mobile Restrained Square-ish Charcoal Compose Trigger -->
+  <button class="mobile-fab" id="composeFab" type="button" title="发表树洞" aria-label="发表树洞">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M12 5v14M5 12h14"></path>
+    </svg>
+  </button>
+
+  <!-- Compose New Hole Modal -->
+  <div class="modal-overlay hidden" id="composeOverlay" aria-hidden="true">
+    <div class="modal-backdrop" id="composeBackdrop"></div>
+    <section class="modal-box" role="dialog" aria-modal="true" aria-label="发表新树洞">
+      <div class="modal-header">
+        <button type="button" class="text-btn" id="composeCancelBtn">取消</button>
+        <h3>发表树洞</h3>
+        <button type="button" class="flat-btn primary" id="composeSubmitBtn">发表</button>
+      </div>
+
+      <div class="modal-body">
+        <textarea
+          id="composeText"
+          rows="5"
+          maxlength="2000"
+          placeholder="写点什么吧… 吐槽食堂、问选课、深夜 emo，或传张图聊聊（支持 #洞号 引用）"
+        ></textarea>
+
+        <div class="img-preview-wrap hidden" id="composeImgWrap">
+          <img id="composeImgPreview" alt="预览图片" />
+          <button type="button" class="img-remove-btn" id="composeImgRemove" aria-label="移除图片">×</button>
+        </div>
+
+        <div class="compose-tools">
+          <label class="attach-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 21"></path>
+            </svg>
+            <span>添加图片</span>
+            <input type="file" id="composeFile" accept="image/*" hidden />
+          </label>
+          <span class="char-counter" id="composeCounter">0 / 2000</span>
+        </div>
+
+        <div class="compose-tags-label">标签（可选）</div>
+        <div class="compose-tags" id="composeTags"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Login / Register Modal -->
+  <div class="modal-overlay hidden" id="authOverlay" aria-hidden="true">
+    <div class="modal-backdrop" id="authBackdrop"></div>
+    <section class="modal-box auth-modal-box" role="dialog" aria-modal="true" aria-label="登录或注册">
+      <div class="modal-header">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="authTabLogin" data-auth-mode="login">登录</button>
+          <button type="button" class="auth-tab" id="authTabRegister" data-auth-mode="register">注册</button>
+        </div>
+        <button type="button" class="text-btn" id="authCloseBtn">关闭</button>
+      </div>
+      <form class="modal-body auth-form" id="authForm">
+        <div class="auth-field">
+          <label for="authUsername">用户名</label>
+          <input id="authUsername" type="text" maxlength="24" autocomplete="username" placeholder="2~24位中英文/数字/下划线" required />
+        </div>
+        <div class="auth-field">
+          <label for="authPassword">密码</label>
+          <input id="authPassword" type="password" maxlength="128" autocomplete="current-password" placeholder="至少 6 位密码" required />
+        </div>
+        <div class="auth-field hidden" id="authConfirmWrap">
+          <label for="authConfirm">确认密码</label>
+          <input id="authConfirm" type="password" maxlength="128" autocomplete="new-password" placeholder="再次输入密码" />
+        </div>
+        <div class="auth-error hidden" id="authError"></div>
+        <button type="submit" class="flat-btn primary auth-submit-btn" id="authSubmitBtn">登录</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Account & Password Modal -->
+  <div class="modal-overlay hidden" id="accountOverlay" aria-hidden="true">
+    <div class="modal-backdrop" id="accountBackdrop"></div>
+    <section class="modal-box auth-modal-box" role="dialog" aria-modal="true" aria-label="账号管理">
+      <div class="modal-header">
+        <h3>账号</h3>
+        <button type="button" class="text-btn" id="accountCloseBtn">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="account-card">
+          <div class="account-row">
+            <span class="account-name" id="accountUsername">-</span>
+            <span class="account-role-badge" id="accountRoleBadge">普通用户</span>
+          </div>
+        </div>
+
+        <form class="auth-form pwd-form" id="changePwdForm">
+          <div class="pwd-form-title">修改密码</div>
+          <div class="auth-field">
+            <input id="oldPwdInput" type="password" maxlength="128" autocomplete="current-password" placeholder="当前密码" required />
+          </div>
+          <div class="auth-field">
+            <input id="newPwdInput" type="password" maxlength="128" autocomplete="new-password" placeholder="新密码（至少 6 位）" required />
+          </div>
+          <div class="auth-error hidden" id="pwdError"></div>
+          <div class="account-actions">
+            <button type="submit" class="flat-btn primary" id="changePwdBtn">保存新密码</button>
+            <button type="button" class="flat-btn danger-outline" id="logoutBtn">退出登录</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Three-Dot Context Menu -->
+  <div class="action-menu hidden" id="actionMenu" role="menu"></div>
+
+  <!-- Report Modal -->
+  <div class="modal-overlay hidden" id="reportOverlay" aria-hidden="true">
+    <div class="modal-backdrop" id="reportBackdrop"></div>
+    <section class="modal-box auth-modal-box" role="dialog" aria-modal="true" aria-label="举报内容">
+      <div class="modal-header">
+        <h3 id="reportModalTitle">举报内容</h3>
+        <button type="button" class="text-btn" id="reportCloseBtn">取消</button>
+      </div>
+      <form class="modal-body auth-form" id="reportForm">
+        <div class="report-reasons" id="reportReasons">
+          <button type="button" class="tag-chip active" data-reason="广告引流">广告引流</button>
+          <button type="button" class="tag-chip" data-reason="辱骂引战">辱骂引战</button>
+          <button type="button" class="tag-chip" data-reason="隐私开盒">隐私开盒</button>
+          <button type="button" class="tag-chip" data-reason="低俗违规">低俗违规</button>
+          <button type="button" class="tag-chip" data-reason="其他问题">其他问题</button>
+        </div>
+        <div class="auth-field">
+          <label for="reportDetail">补充说明（可选）</label>
+          <input id="reportDetail" type="text" maxlength="160" placeholder="可简述原因，将通知管理员处理" />
+        </div>
+        <div class="auth-error hidden" id="reportError"></div>
+        <button type="submit" class="flat-btn primary auth-submit-btn" id="reportSubmitBtn">提交举报</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Notifications Center Modal -->
+  <div class="modal-overlay hidden" id="notifOverlay" aria-hidden="true">
+    <div class="modal-backdrop" id="notifBackdrop"></div>
+    <section class="modal-box notif-modal-box" role="dialog" aria-modal="true" aria-label="通知中心">
+      <div class="modal-header">
+        <h3>通知</h3>
+        <div class="notif-header-right">
+          <button type="button" class="text-btn" id="notifReadAllBtn">全部已读</button>
+          <button type="button" class="text-btn" id="notifCloseBtn">关闭</button>
+        </div>
+      </div>
+      <div class="notif-list" id="notifList">
+        <div class="empty-state">暂无通知</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox hidden" id="lightbox">
+    <img id="lightboxImg" alt="大图预览" />
+  </div>
+
+  <!-- Subtle Flat Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/static/app.js?v=19"></script>
+</body>
+</html>

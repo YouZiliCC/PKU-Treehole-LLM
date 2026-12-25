@@ -1,0 +1,21 @@
+services:
+  pku-treehole-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pku-treehole-web
+    restart: unless-stopped
+    stop_grace_period: 2s
+    ports:
+      - "127.0.0.1:3088:3088"
+    env_file:
+      - .env
+    environment:
+      - TREEHOLE_WEB_HOST=0.0.0.0
+      - TREEHOLE_WEB_PORT=3088
+      - TREEHOLE_WEB_DATA=/app/data
+      - TREEHOLE_LLM_URL=${TREEHOLE_LLM_URL:-http://127.0.0.1:8010}
+      - TREEHOLE_LLM_KEY=${TREEHOLE_LLM_KEY:-change-me-in-env}
+      - TREEHOLE_AMBIENT_SEC=1080
+    volumes:
+      - ./data:/app/data

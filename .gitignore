@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & local runtime state
+.env
+*.env
+!*.env.example
+webapp/data/
+webapp/archive_holes.json
+*.db
+*.sqlite
+*.sqlite3
+
+# Model weights & large datasets
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.parquet
+*.jsonl
+adapter/
+models/
+outputs/
+logs/
